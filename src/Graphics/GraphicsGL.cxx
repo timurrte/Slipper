@@ -204,11 +204,9 @@ int run() {
   glm::mat4 model = glm::mat4(1.0f);
   model = glm::rotate(model, glm::radians(-55.0f), glm::vec3(1.0f, 0.0f, 0.0f)); 
 
-  glm::mat4 view = glm::mat4(1.0f);
-  view = glm::translate(view, glm::vec3(0.0f, 0.0f, -3.0f));
-
   glm::mat4 projection;
   projection = glm::perspective(glm::radians(45.0f), 800.0f / 600.0f, 0.1f, 100.0f);
+
   glEnable(GL_DEPTH_TEST); 
   while (!glfwWindowShouldClose(window)) {
     float currentFrame = static_cast<float>(glfwGetTime());
@@ -217,6 +215,12 @@ int run() {
     processInput(window);
     
     // glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+    const float radius = 10.0f;
+    float camX = sin(glfwGetTime()) * radius;
+    float camZ = cos(glfwGetTime()) * radius;
+    glm::mat4 view;
+    view = glm::lookAt(glm::vec3(camX, 0.0, camZ), glm::vec3(0.0, 0.0, 0.0),
+    glm::vec3(0.0, 1.0, 0.0));
    
     glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -224,7 +228,6 @@ int run() {
     shader.setFloat("mixStrength", mixStrength);
     shader.setMatrix4("view", view, false);
     shader.setMatrix4("projection", projection, false);
-
     glBindVertexArray(VAO1);
     for(unsigned int i = 0; i < 10; i++) {
       glm::mat4 model = glm::mat4(1.0f);
